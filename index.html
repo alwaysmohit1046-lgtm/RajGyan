@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RajGyan - RPSC, REET और प्रतियोगी परीक्षाओं के लिए नोट्स और क्विज़">
+    <meta name="theme-color" content="#21808d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📚</text></svg>">
+    <title>RajGyan - राजस्थान प्रतियोगी परीक्षा</title>
+    <style>
+        :root {
+            --color-background: #fcfcf9;
+            --color-surface: #ffffff;
+            --color-primary: #21808d;
+            --color-primary-hover: #1a6670;
+            --color-text: #13343b;
+            --color-text-secondary: #626c71;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-btn-primary-text: #ffffff;
+            --color-correct: #22c55e;
+            --color-incorrect: #ef4444;
+            --color-selected: #3b82f6;
+            --color-card-bg: #f9fafb;
+
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 28px;
+            --font-weight-medium: 500;
+            --font-weight-bold: 600;
+
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-24: 24px;
+
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: #1f2121;
+                --color-surface: #262828;
+                --color-text: #f5f5f5;
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-bg: #2d2f2f;
+                --color-primary: #32b8c6;
+                --color-primary-hover: #2da6b2;
+            }
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: var(--space-16);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a6670 100%);
+            color: var(--color-btn-primary-text);
+            padding: var(--space-24);
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: var(--font-size-2xl);
+            margin: 0;
+            font-weight: var(--font-weight-bold);
+        }
+
+        header p {
+            margin: var(--space-8) 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .install-prompt {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: var(--space-12);
+            margin-top: var(--space-16);
+            border-radius: var(--radius-base);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .install-prompt.show {
+            display: flex;
+        }
+
+        .install-btn {
+            background-color: var(--color-btn-primary-text);
+            color: var(--color-primary);
+            border: none;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-weight: var(--font-weight-medium);
+            font-size: 14px;
+        }
+
+        nav {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-surface);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: var(--space-16);
+            background-color: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            color: var(--color-text-secondary);
+        }
+
+        .nav-tab:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        .nav-tab.active {
+            border-bottom-color: var(--color-primary);
+            color: var(--color-text);
+        }
+
+        main {
+            padding: var(--space-24);
+            min-height: 400px;
+        }
+
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Notes Section */
+        .section-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .section-subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-24);
+        }
+
+        #notes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: var(--space-12);
+        }
+
+        #notes-list li {
+            padding: var(--space-16);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: var(--color-surface);
+        }
+
+        #notes-list li:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        #notes-list li::before {
+            content: "📖 ";
+            margin-right: var(--space-8);
+        }
+
+        .note-content {
+            margin-top: var(--space-24);
+            padding: var(--space-16);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background-color: var(--color-card-bg);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .note-content h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+            margin-bottom: var(--space-12);
+        }
+
+        .back-btn {
+            background-color: var(--color-text-secondary);
+            color: var(--color-btn-primary-text);
+            border: none;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: var(--space-16);
+        }
+
+        /* Quiz Section */
+        #quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-16);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-16);
+            background-color: var(--color-card-bg);
+            border-radius: var(--radius-base);
+        }
+
+        .question-number {
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        #question-text {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            padding: var(--space-16);
+            background-color: var(--color-card-bg);
+            border-radius: var(--radius-base);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        #options-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: var(--space-16);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background-color: var(--color-surface);
+            text-align: left;
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .option-btn::before {
+            content: attr(data-label);
+            position: absolute;
+            left: var(--space-12);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--color-primary);
+            transform: translateX(4px);
+        }
+
+        .option-btn.selected {
+            border-color: var(--color-selected);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        .option-btn.correct {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-color: var(--color-correct);
+        }
+
+        .option-btn.correct::after {
+            content: "✓";
+            position: absolute;
+            right: var(--space-16);
+            color: var(--color-correct);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .option-btn.incorrect {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: var(--color-incorrect);
+        }
+
+        .option-btn.incorrect::after {
+            content: "✗";
+            position: absolute;
+            right: var(--space-16);
+            color: var(--color-incorrect);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        #quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-24);
+            padding-top: var(--space-16);
+            border-top: 1px solid var(--color-border);
+        }
+
+        #next-btn {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border: none;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            transition: all 0.2s;
+        }
+
+        #next-btn:hover:not(:disabled) {
+            background-color: var(--color-primary-hover);
+        }
+
+        #next-btn:disabled {
+            background-color: var(--color-text-secondary);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        #score-container {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+        }
+
+        .score-label {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            font-weight: normal;
+        }
+
+        #quiz-results {
+            text-align: center;
+            padding: var(--space-24);
+        }
+
+        #quiz-results h2 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-16);
+            color: var(--color-primary);
+        }
+
+        #quiz-results p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-24);
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin: var(--space-24) 0;
+        }
+
+        #restart-btn {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border: none;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+            }
+
+            .app-container {
+                border-radius: 0;
+            }
+
+            header h1 {
+                font-size: var(--font-size-xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>📚 RajGyan</h1>
+            <p>RPSC • REET • प्रतियोगी परीक्षा तैयारी</p>
+            <div class="install-prompt" id="install-prompt">
+                <span>📱 App Install करें</span>
+                <button class="install-btn" id="install-btn">Install</button>
+            </div>
+        </header>
+        <nav>
+            <button id="notes-tab" class="nav-tab active">📖 Notes</button>
+            <button id="quiz-tab" class="nav-tab">🎯 Quiz</button>
+        </nav>
+        <main>
+            <section id="notes-section" class="active">
+                <h2 class="section-title">Study Notes</h2>
+                <p class="section-subtitle">अपनी परीक्षा के लिए विषय चुनें</p>
+                <ul id="notes-list">
+                    <li data-note="biology">जीव विज्ञान (Biology)</li>
+                    <li data-note="pedagogy">बाल विकास और शिक्षाशास्त्र</li>
+                    <li data-note="rajasthan_gk">राजस्थान सामान्य ज्ञान</li>
+                    <li data-note="hindi">हिंदी व्याकरण</li>
+                    <li data-note="math">गणित (Mathematics)</li>
+                    <li data-note="bsc_bed">B.Sc B.Ed - Zoology & Botany</li>
+                </ul>
+                <div id="note-display" class="hidden"></div>
+            </section>
+            <section id="quiz-section">
+                <div id="quiz-container">
+                    <div class="quiz-header">
+                        <span class="question-number" id="question-number">प्रश्न 1/10</span>
+                        <span id="score-container"><span class="score-label">Score: </span><span id="score">0</span></span>
+                    </div>
+                    <p id="question-text"></p>
+                    <div id="options-container"></div>
+                    <div id="quiz-footer">
+                        <div></div>
+                        <button id="next-btn" disabled>अगला प्रश्न →</button>
+                    </div>
+                </div>
+                <div id="quiz-results" class="hidden">
+                    <h2>🎉 Quiz पूरा हुआ!</h2>
+                    <div class="result-score"><span id="final-score">0</span>/<span id="total-questions">0</span></div>
+                    <p>बहुत बढ़िया! अपनी तैयारी जारी रखें।</p>
+                    <button id="restart-btn">फिर से शुरू करें</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        const installPrompt = document.getElementById('install-prompt');
+        const installBtn = document.getElementById('install-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installPrompt.classList.add('show');
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installPrompt.classList.remove('show');
+            }
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+
+        // --- DATA ---
+        const notesData = {
+            biology: {
+                title: "जीव विज्ञान (Biology)",
+                content: `<h3>कोशिका (Cell)</h3>
+                <p><strong>कोशिका</strong> जीवन की संरचनात्मक और कार्यात्मक इकाई है।</p>
+                <ul>
+                    <li><strong>साइटोलॉजी:</strong> कोशिका के अध्ययन को साइटोलॉजी कहते हैं</li>
+                    <li><strong>रॉबर्ट हुक (1665):</strong> कोशिका की खोज की</li>
+                    <li><strong>माइटोकॉन्ड्रिया:</strong> कोशिका का 'शक्ति गृह' (Powerhouse)</li>
+                    <li><strong>केन्द्रक (Nucleus):</strong> कोशिका का नियंत्रण केंद्र</li>
+                </ul>`
+            },
+            pedagogy: {
+                title: "बाल विकास और शिक्षाशास्त्र",
+                content: `<h3>वृद्धि और विकास</h3>
+                <p><strong>वृद्धि (Growth):</strong> शारीरिक परिवर्तनों को संदर्भित करती है</p>
+                <p><strong>विकास (Development):</strong> व्यक्ति में समग्र परिवर्तन (शारीरिक, मानसिक, सामाजिक)</p>
+                <ul>
+                    <li>विकास एक निरंतर प्रक्रिया है</li>
+                    <li>विकास एक निश्चित क्रम में होता है</li>
+                    <li>प्रत्येक बच्चे की विकास दर अलग होती है</li>
+                    <li><strong>पियाजे का सिद्धांत:</strong> संज्ञानात्मक विकास के 4 चरण</li>
+                </ul>`
+            },
+            rajasthan_gk: {
+                title: "राजस्थान सामान्य ज्ञान",
+                content: `<h3>राजस्थान - मुख्य तथ्य</h3>
+                <ul>
+                    <li><strong>स्थापना दिवस:</strong> 30 मार्च, 1949</li>
+                    <li><strong>राजधानी:</strong> जयपुर (गुलाबी नगर)</li>
+                    <li><strong>क्षेत्रफल:</strong> 3,42,239 वर्ग किमी (भारत का सबसे बड़ा राज्य)</li>
+                    <li><strong>जिले:</strong> 50 (2023 तक)</li>
+                    <li><strong>राजकीय पशु:</strong> चिंकारा और ऊंट</li>
+                    <li><strong>राजकीय पक्षी:</strong> गोडावण (Great Indian Bustard)</li>
+                    <li><strong>थार मरुस्थल:</strong> भारत का सबसे बड़ा मरुस्थल</li>
+                </ul>`
+            },
+            hindi: {
+                title: "हिंदी व्याकरण",
+                content: `<h3>संज्ञा (Noun)</h3>
+                <p>किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को संज्ञा कहते हैं।</p>
+                <ul>
+                    <li><strong>व्यक्तिवाचक:</strong> राम, दिल्ली, गंगा</li>
+                    <li><strong>जातिवाचक:</strong> लड़का, नदी, पर्वत</li>
+                    <li><strong>भाववाचक:</strong> बचपन, मिठास, सुंदरता</li>
+                </ul>
+                <h3>सर्वनाम (Pronoun)</h3>
+                <p>संज्ञा के स्थान पर प्रयुक्त होने वाले शब्द: मैं, तुम, वह, यह, कोई</p>`
+            },
+            math: {
+                title: "गणित (Mathematics)",
+                content: `<h3>बीजगणित के सूत्र</h3>
+                <ul>
+                    <li>(a + b)² = a² + 2ab + b²</li>
+                    <li>(a - b)² = a² - 2ab + b²</li>
+                    <li>a² - b² = (a + b)(a - b)</li>
+                    <li>(a + b)³ = a³ + 3a²b + 3ab² + b³</li>
+                </ul>
+                <h3>प्रतिशत (Percentage)</h3>
+                <p>प्रतिशत = (मान/कुल मान) × 100</p>
+                <p>साधारण ब्याज = (मूलधन × दर × समय) / 100</p>`
+            },
+            bsc_bed: {
+                title: "B.Sc B.Ed - Zoology & Botany",
+                content: `<h3>Zoology - प्राणी विज्ञान</h3>
+                <ul>
+                    <li><strong>कोशिका विभाजन:</strong> समसूत्री विभाजन (Mitosis) और अर्धसूत्री विभाजन (Meiosis)</li>
+                    <li><strong>आनुवंशिकी:</strong> मेंडल के नियम, DNA संरचना</li>
+                    <li><strong>मानव शरीर तंत्र:</strong> पाचन, श्वसन, परिसंचरण, तंत्रिका तंत्र</li>
+                    <li><strong>पारिस्थितिकी:</strong> खाद्य श्रृंखला, ऊर्जा प्रवाह, पारिस्थितिक तंत्र</li>
+                </ul>
+                <h3>Botany - वनस्पति विज्ञान</h3>
+                <ul>
+                    <li><strong>पादप कोशिका:</strong> कोशिका भित्ति, क्लोरोप्लास्ट, रिक्तिका</li>
+                    <li><strong>प्रकाश संश्लेषण:</strong> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</li>
+                    <li><strong>पादप वर्गीकरण:</strong> थैलोफाइटा, ब्रायोफाइटा, टेरिडोफाइटा</li>
+                    <li><strong>पादप शरीर:</strong> जड़, तना, पत्ती की संरचना और कार्य</li>
+                </ul>`
+            }
+        };
+
+        const quizData = [
+            {
+                question: "कोशिका का 'शक्ति गृह' (Powerhouse) किसे कहा जाता है?",
+                options: ["केन्द्रक (Nucleus)", "माइटोकॉन्ड्रिया (Mitochondria)", "राइबोसोम (Ribosome)", "लाइसोसोम (Lysosome)"],
+                answer: 1
+            },
+            {
+                question: "क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन सा है?",
+                options: ["उत्तर प्रदेश", "मध्य प्रदेश", "महाराष्ट्र", "राजस्थान"],
+                answer: 3
+            },
+            {
+                question: "राजस्थान का स्थापना दिवस कब मनाया जाता है?",
+                options: ["26 जनवरी", "15 अगस्त", "30 मार्च", "1 नवंबर"],
+                answer: 2
+            },
+            {
+                question: "संज्ञा के कितने भेद होते हैं?",
+                options: ["2", "3", "4", "5"],
+                answer: 1
+            },
+            {
+                question: "(a + b)² का विस्तार क्या है?",
+                options: ["a² + b²", "a² + 2ab + b²", "a² - 2ab + b²", "a² + ab + b²"],
+                answer: 1
+            },
+            {
+                question: "पियाजे के संज्ञानात्मक विकास सिद्धांत में कितने चरण हैं?",
+                options: ["2", "3", "4", "5"],
+                answer: 2
+            },
+            {
+                question: "जयपुर को किस नाम से जाना जाता है?",
+                options: ["नीला नगर", "गुलाबी नगर", "सफ़ेद नगर", "स्वर्ण नगर"],
+                answer: 1
+            },
+            {
+                question: "कोशिका की खोज किसने की?",
+                options: ["रॉबर्ट हुक", "चार्ल्स डार्विन", "लुई पाश्चर", "ग्रेगर मेंडल"],
+                answer: 0
+            },
+            {
+                question: "राजस्थान का राजकीय पक्षी कौन सा है?",
+                options: ["मोर", "कबूतर", "गोडावण", "तोता"],
+                answer: 2
+            },
+            {
+                question: "साधारण ब्याज का सूत्र क्या है?",
+                options: ["मूलधन × दर", "(मूलधन × दर × समय) / 100", "मूलधन / समय", "दर × समय"],
+                answer: 1
+            }
+        ];
+
+        // --- DOM Elements ---
+        const notesTab = document.getElementById('notes-tab');
+        const quizTab = document.getElementById('quiz-tab');
+        const notesSection = document.getElementById('notes-section');
+        const quizSection = document.getElementById('quiz-section');
+        const notesList = document.getElementById('notes-list');
+        const noteDisplay = document.getElementById('note-display');
+        const quizContainer = document.getElementById('quiz-container');
+        const questionText = document.getElementById('question-text');
+        const questionNumber = document.getElementById('question-number');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreEl = document.getElementById('score');
+        const quizResults = document.getElementById('quiz-results');
+        const finalScoreEl = document.getElementById('final-score');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // --- State ---
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        // --- Functions ---
+        function showNotes() {
+            notesSection.classList.add('active');
+            quizSection.classList.remove('active');
+            notesTab.classList.add('active');
+            quizTab.classList.remove('active');
+            noteDisplay.classList.add('hidden');
+            notesList.classList.remove('hidden');
+        }
+
+        function showQuiz() {
+            quizSection.classList.add('active');
+            notesSection.classList.remove('active');
+            quizTab.classList.add('active');
+            notesTab.classList.remove('active');
+            if (currentQuestionIndex === 0) {
+                loadQuestion();
+            }
+        }
+
+        function displayNote(noteKey) {
+            const note = notesData[noteKey];
+            if (note) {
+                noteDisplay.innerHTML = `
+                    <h3>${note.title}</h3>
+                    ${note.content}
+                    <button class="back-btn" onclick="backToNotesList()">← वापस जाएं</button>
+                `;
+                noteDisplay.classList.remove('hidden');
+                notesList.classList.add('hidden');
+            }
+        }
+
+        window.backToNotesList = function() {
+            noteDisplay.classList.add('hidden');
+            notesList.classList.remove('hidden');
+        }
+
+        function loadQuestion() {
+            resetState();
+            if (currentQuestionIndex < quizData.length) {
+                const currentQuestion = quizData[currentQuestionIndex];
+                questionNumber.textContent = `प्रश्न ${currentQuestionIndex + 1}/${quizData.length}`;
+                questionText.textContent = currentQuestion.question;
+
+                const labels = ['A', 'B', 'C', 'D'];
+                currentQuestion.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.classList.add('option-btn');
+                    button.textContent = option;
+                    button.dataset.index = index;
+                    button.dataset.label = labels[index];
+                    button.addEventListener('click', () => handleOptionSelect(button, index));
+                    optionsContainer.appendChild(button);
+                });
+            } else {
+                showResults();
+            }
+        }
+
+        function handleOptionSelect(button, index) {
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.disabled = true;
+            });
+
+            selectedOption = index;
+            button.classList.add('selected');
+
+            const correctIndex = quizData[currentQuestionIndex].answer;
+            if (index === correctIndex) {
+                score++;
+                scoreEl.textContent = score;
+                button.classList.add('correct');
+            } else {
+                button.classList.add('incorrect');
+                optionsContainer.children[correctIndex].classList.add('correct');
+            }
+
+            nextBtn.disabled = false;
+        }
+
+        function resetState() {
+            optionsContainer.innerHTML = '';
+            nextBtn.disabled = true;
+            selectedOption = null;
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            quizResults.classList.remove('hidden');
+            finalScoreEl.textContent = score;
+            totalQuestionsEl.textContent = quizData.length;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreEl.textContent = 0;
+            quizResults.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // --- Event Listeners ---
+        notesTab.addEventListener('click', showNotes);
+        quizTab.addEventListener('click', showQuiz);
+
+        notesList.addEventListener('click', (e) => {
+            if (e.target.tagName === 'LI') {
+                const noteKey = e.target.dataset.note;
+                displayNote(noteKey);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+        restartBtn.addEventListener('click', restartQuiz);
+
+        // --- Initial Load ---
+        showNotes();
+    </script>
+</body>
+</html>
