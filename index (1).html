@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RajGyan - राजस्थान प्रतियोगी परीक्षा</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#21808d">
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-border: rgba(94, 82, 64, 0.2);
+
+            --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-border: rgba(119, 124, 124, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-teal-600));
+            color: white;
+            padding: var(--space-20);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+        }
+
+        .header p {
+            font-size: var(--font-size-base);
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--space-20);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-border);
+            overflow-x: auto;
+        }
+
+        .tab {
+            background: transparent;
+            border: none;
+            padding: var(--space-12) var(--space-20);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .tab:hover {
+            color: var(--color-primary);
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .notes-list {
+            list-style: none;
+        }
+
+        .notes-list li {
+            background: var(--color-surface);
+            margin-bottom: var(--space-12);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .notes-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .note-item {
+            padding: var(--space-16);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .note-title {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+        }
+
+        .expand-icon {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .submenu {
+            display: none;
+            background: rgba(var(--color-primary), 0.05);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .submenu.show {
+            display: block;
+        }
+
+        .submenu-item {
+            padding: var(--space-12) var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submenu-item:last-child {
+            border-bottom: none;
+        }
+
+        .submenu-item:hover {
+            background: rgba(var(--color-primary), 0.1);
+        }
+
+        .year-submenu {
+            background: rgba(var(--color-primary), 0.08);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .subject-item {
+            padding: var(--space-8) var(--space-24);
+            margin-left: var(--space-16);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .subject-item:hover {
+            color: var(--color-primary);
+        }
+
+        .note-content {
+            background: var(--color-surface);
+            padding: var(--space-20);
+            margin: var(--space-16) 0;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            line-height: 1.8;
+        }
+
+        .note-content h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+            font-size: var(--font-size-xl);
+        }
+
+        .quiz-container {
+            background: var(--color-surface);
+            padding: var(--space-20);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question {
+            margin-bottom: var(--space-20);
+        }
+
+        .question h4 {
+            color: var(--color-text);
+            margin-bottom: var(--space-12);
+            font-size: var(--font-size-lg);
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .options li {
+            margin-bottom: var(--space-8);
+        }
+
+        .options input[type="radio"] {
+            margin-right: var(--space-8);
+        }
+
+        .quiz-btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-btn:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .score {
+            margin-top: var(--space-16);
+            padding: var(--space-12);
+            background: rgba(var(--color-primary), 0.1);
+            border-radius: var(--radius-base);
+            text-align: center;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .pdf-list {
+            list-style: none;
+        }
+
+        .pdf-item {
+            background: var(--color-surface);
+            margin-bottom: var(--space-12);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .pdf-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pdf-link {
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: var(--font-weight-medium);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .pdf-icon {
+            font-size: var(--font-size-lg);
+        }
+
+        .install-prompt {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-teal-600));
+            color: white;
+            padding: var(--space-16);
+            text-align: center;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-20);
+            position: relative;
+        }
+
+        .install-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            margin-top: var(--space-8);
+            transition: all 0.3s ease;
+        }
+
+        .install-btn:hover {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: var(--space-8);
+            right: var(--space-12);
+            background: none;
+            border: none;
+            color: white;
+            font-size: var(--font-size-lg);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-12);
+            }
+            
+            .header {
+                padding: var(--space-16);
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 RajGyan</h1>
+        <p>राजस्थान प्रतियोगी परीक्षा की तैयारी</p>
+    </div>
+
+    <div id="install-prompt" class="install-prompt" style="display: none;">
+        <button class="close-btn" onclick="hideInstallPrompt()">&times;</button>
+        <h3>📱 RajGyan App Install करें</h3>
+        <p>Offline पढ़ने और तेज़ access के लिए अपने device पर install करें!</p>
+        <button class="install-btn" onclick="installApp()">Install App</button>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(event, 'notes')">📝 Notes</button>
+            <button class="tab" onclick="showTab(event, 'materials')">📄 Study Materials</button>
+            <button class="tab" onclick="showTab(event, 'quiz')">🧠 Quiz</button>
+        </div>
+
+        <div id="notes" class="content active">
+            <ul class="notes-list">
+                <li>
+                    <div class="note-item" onclick="toggleNote('biology')">
+                        <span class="note-title">🧬 जीव विज्ञान (Biology)</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="note-item" onclick="toggleNote('pedagogy')">
+                        <span class="note-title">👶 बाल विकास और शिक्षाशास्त्र</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="note-item" onclick="toggleNote('rajasthan_gk')">
+                        <span class="note-title">🏛️ राजस्थान सामान्य ज्ञान</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="note-item" onclick="toggleBscBed()">
+                        <span class="note-title">🎓 B.Sc B.Ed</span>
+                        <span class="expand-icon" id="bsc-bed-icon">▼</span>
+                    </div>
+                    <div id="bsc-bed-submenu" class="submenu">
+                        <div class="submenu-item" onclick="toggleYear('1st')">
+                            <span>1st Year</span>
+                            <div id="year-1st" class="year-submenu" style="display: none;">
+                                <div class="subject-item" onclick="showNote('bsc_bed_1st_botany')">🌱 Botany</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_1st_zoology')">🦋 Zoology</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_1st_chemistry')">⚗️ Chemistry</div>
+                            </div>
+                        </div>
+                        <div class="submenu-item" onclick="toggleYear('2nd')">
+                            <span>2nd Year</span>
+                            <div id="year-2nd" class="year-submenu" style="display: none;">
+                                <div class="subject-item" onclick="showNote('bsc_bed_2nd_botany')">🌱 Botany</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_2nd_zoology')">🦋 Zoology</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_2nd_chemistry')">⚗️ Chemistry</div>
+                            </div>
+                        </div>
+                        <div class="submenu-item" onclick="toggleYear('3rd')">
+                            <span>3rd Year</span>
+                            <div id="year-3rd" class="year-submenu" style="display: none;">
+                                <div class="subject-item" onclick="showNote('bsc_bed_3rd_botany')">🌱 Botany</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_3rd_zoology')">🦋 Zoology</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_3rd_chemistry')">⚗️ Chemistry</div>
+                            </div>
+                        </div>
+                        <div class="submenu-item" onclick="toggleYear('4th')">
+                            <span>4th Year</span>
+                            <div id="year-4th" class="year-submenu" style="display: none;">
+                                <div class="subject-item" onclick="showNote('bsc_bed_4th_botany')">🌱 Botany</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_4th_zoology')">🦋 Zoology</div>
+                                <div class="subject-item" onclick="showNote('bsc_bed_4th_chemistry')">⚗️ Chemistry</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="note-item" onclick="toggleNote('chemistry')">
+                        <span class="note-title">⚗️ रसायन विज्ञान (Chemistry)</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </li>
+            </ul>
+            <div id="note-display"></div>
+        </div>
+
+        <div id="materials" class="content">
+            <h3 style="color: var(--color-primary); margin-bottom: var(--space-16);">📄 Study Materials (PDF Notes)</h3>
+            <p style="margin-bottom: var(--space-20); color: var(--color-text-secondary);">
+                यहाँ आप विभिन्न विषयों के PDF notes और study materials पा सकते हैं। 
+                Click करके देखें या download करें।
+            </p>
+            
+            <div style="margin-bottom: var(--space-24);">
+                <h4 style="color: var(--color-primary); margin-bottom: var(--space-12);">🏛️ RPSC Materials</h4>
+                <ul class="pdf-list">
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            RPSC General Science Notes - भौतिक विज्ञान
+                        </a>
+                    </li>
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            RPSC Biology Complete Notes - जीव विज्ञान
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: var(--space-24);">
+                <h4 style="color: var(--color-primary); margin-bottom: var(--space-12);">📚 REET Materials</h4>
+                <ul class="pdf-list">
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            REET Level-1 Child Development - बाल विकास
+                        </a>
+                    </li>
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            REET Environmental Studies - पर्यावरण अध्ययन
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: var(--space-24);">
+                <h4 style="color: var(--color-primary); margin-bottom: var(--space-12);">🎓 B.Sc B.Ed Materials</h4>
+                <ul class="pdf-list">
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            B.Sc B.Ed 1st Year - Botany Complete Notes
+                        </a>
+                    </li>
+                    <li class="pdf-item">
+                        <a href="#" class="pdf-link">
+                            <span class="pdf-icon">📄</span>
+                            B.Sc B.Ed 2nd Year - Zoology Practical Manual
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="background: rgba(var(--color-primary), 0.1); padding: var(--space-16); border-radius: var(--radius-base); margin-top: var(--space-20);">
+                <h4 style="color: var(--color-primary);">📝 How to Use:</h4>
+                <p style="margin-top: var(--space-8); color: var(--color-text-secondary);">
+                    • Click on any PDF link to view in browser<br>
+                    • Right-click और "Save As" करके download करें<br>
+                    • सभी materials offline access के लिए उपलब्ध हैं
+                </p>
+            </div>
+        </div>
+
+        <div id="quiz" class="content">
+            <div class="quiz-container">
+                <h3 style="color: var(--color-primary); margin-bottom: var(--space-20);">🧠 Practice Quiz</h3>
+                
+                <div class="question">
+                    <h4>प्रश्न 1: कोशिका का पावरहाउस किसे कहा जाता है?</h4>
+                    <ul class="options">
+                        <li><input type="radio" name="q1" value="a"> राइबोसोम</li>
+                        <li><input type="radio" name="q1" value="b"> माइटोकॉन्ड्रिया</li>
+                        <li><input type="radio" name="q1" value="c"> गॉल्जी बॉडी</li>
+                        <li><input type="radio" name="q1" value="d"> न्यूक्लियस</li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <h4>प्रश्न 2: राजस्थान की राजधानी क्या है?</h4>
+                    <ul class="options">
+                        <li><input type="radio" name="q2" value="a"> जोधपुर</li>
+                        <li><input type="radio" name="q2" value="b"> उदयपुर</li>
+                        <li><input type="radio" name="q2" value="c"> जयपुर</li>
+                        <li><input type="radio" name="q2" value="d"> कोटा</li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <h4>प्रश्न 3: H2O का अणुभार कितना है?</h4>
+                    <ul class="options">
+                        <li><input type="radio" name="q3" value="a"> 16</li>
+                        <li><input type="radio" name="q3" value="b"> 18</li>
+                        <li><input type="radio" name="q3" value="c"> 20</li>
+                        <li><input type="radio" name="q3" value="d"> 22</li>
+                    </ul>
+                </div>
+
+                <button class="quiz-btn" onclick="checkQuiz()">Submit Quiz</button>
+                <div id="score" class="score" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-prompt').style.display = 'block';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    hideInstallPrompt();
+                });
+            }
+        }
+
+        function hideInstallPrompt() {
+            document.getElementById('install-prompt').style.display = 'none';
+        }
+
+        // Tab switching
+        function showTab(evt, tabName) {
+            const contents = document.querySelectorAll('.content');
+            const tabs = document.querySelectorAll('.tab');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Notes data
+        const notesData = {
+            biology: {
+                title: "🧬 जीव विज्ञान (Biology)",
+                content: "कोशिका (Cell) जीवन की मूलभूत इकाई है। सभी जीवित वस्तुएं कोशिकाओं से बनी हैं। कोशिका में कई महत्वपूर्ण भाग होते हैं: न्यूक्लियस (नियंत्रण केंद्र), माइटोकॉन्ड्रिया (पावरहाउस), राइबोसोम (प्रोटीन संश्लेषण), और गॉल्जी बॉडी (पैकेजिंग)। प्रकाश संश्लेषण पौधों में होने वाली महत्वपूर्ण प्रक्रिया है जो सूर्य प्रकाश की उपस्थिति में CO2 और H2O से भोजन बनाती है।"
+            },
+            pedagogy: {
+                title: "👶 बाल विकास और शिक्षाशास्त्र",
+                content: "बाल विकास एक निरंतर प्रक्रिया है जो जन्म से वयस्कता तक चलती रहती है। जीन पियाजे के अनुसार बच्चों के संज्ञानात्मक विकास की चार अवस्थाएं हैं: संवेदी गामक अवस्था (0-2 वर्ष), पूर्व संक्रियात्मक अवस्था (2-7 वर्ष), मूर्त संक्रियात्मक अवस्था (7-11 वर्ष), और औपचारिक संक्रियात्मक अवस्था (11+ वर्ष)। शिक्षा में व्यक्तिगत भिन्नताओं को समझना और उसके अनुसार शिक्षण विधियों का प्रयोग करना आवश्यक है।"
+            },
+            rajasthan_gk: {
+                title: "🏛️ राजस्थान सामान्य ज्ञान",
+                content: "राजस्थान भारत का सबसे बड़ा राज्य है जिसकी राजधानी जयपुर है। यहाँ की प्रमुख नदियां चंबल, बनास, और लूनी हैं। राजस्थान में मुख्यतः मरुस्थलीय जलवायु पाई जाती है। यहाँ के प्रमुख त्योहार गणगौर, तीज, और होली हैं। राजस्थान अपनी समृद्ध संस्कृति, किलों, महलों और हस्तशिल्प के लिए प्रसिद्ध है। मुख्य फसलों में बाजरा, ज्वार, मक्का और गेहूं शामिल हैं।"
+            },
+            chemistry: {
+                title: "⚗️ रसायन विज्ञान (Chemistry)",
+                content: "अम्ल, क्षार और लवण: अम्ल स्वाद में खट्टे होते हैं और नीले लिटमस को लाल कर देते हैं। क्षार स्वाद में कड़वे होते हैं और लाल लिटमस को नीला कर देते हैं। pH स्केल का उपयोग किसी विलयन की अम्लता या क्षारकता को मापने के लिए किया जाता है। आवर्त सारणी में तत्वों को उनके परमाणु क्रमांक के अनुसार व्यवस्थित किया गया है। रासायनिक बंधन दो प्रकार के होते हैं: आयनिक बंधन और सहसंयोजक बंधन।"
+            },
+            // B.Sc B.Ed year-wise and subject-wise content
+            bsc_bed_1st_botany: {
+                title: "🌱 B.Sc B.Ed - 1st Year Botany",
+                content: "पादप आकारिकी (Plant Morphology): पादपों की बाहरी संरचना का अध्ययन। जड़ तंत्र (Root System) - मूसला जड़ और रेशेदार जड़। तना तंत्र (Stem System) - भूमिगत, भूमि पर और वायवीय तने। पत्ती (Leaf) - सामान्य पत्ती के भाग और प्रकार। पुष्प (Flower) - पुष्प के भाग और पुष्पक्रम के प्रकार। फल और बीज की संरचना और वर्गीकरण।"
+            },
+            bsc_bed_1st_zoology: {
+                title: "🦋 B.Sc B.Ed - 1st Year Zoology",
+                content: "प्राणी विज्ञान के मूल सिद्धांत: कोशिका सिद्धांत, जैव विकास, आनुवंशिकता। अकशेरुकी जंतु (Invertebrates) - प्रोटोजोआ, स्पंज, नाइडेरिया। कृमि (Worms) - चपटे कृमि, गोल कृमि, खंडित कृमि। संधिपाद (Arthropods) - कीट, मकड़ी, क्रस्टेशियन। मोलस्का - घोंघा, सीप, ऑक्टोपस। इकाइनोडर्मेटा - तारा मछली, समुद्री अर्चिन।"
+            },
+            bsc_bed_1st_chemistry: {
+                title: "⚗️ B.Sc B.Ed - 1st Year Chemistry",
+                content: "अकार्बनिक रसायन (Inorganic Chemistry): परमाणु संरचना, आवर्त सारणी और आवर्त गुणधर्म। रासायनिक आबंधन - आयनिक, सहसंयोजक और धात्विक बंधन। अम्ल-क्षार सिद्धांत, ऑक्सीकरण-अपचयन अभिक्रियाएं। s और p ब्लॉक तत्व - हाइड्रोजन, क्षार धातु, क्षारीय मृदा धातु। हैलोजन और नोबल गैसें।"
+            },
+            bsc_bed_2nd_botany: {
+                title: "🌱 B.Sc B.Ed - 2nd Year Botany",
+                content: "पादप शरीर क्रिया विज्ञान (Plant Physiology): प्रकाश संश्लेषण की प्रक्रिया और महत्व। श्वसन - वायवीय और अवायवीय श्वसन। जल अवशोषण और स्थानांतरण। खनिज पोषण और मृदा। वृद्धि नियंत्रक हार्मोन - ऑक्सिन, जिबरेलिन, साइटोकाइनिन। फोटोपेरियोडिज्म और वर्नलाइजेशन।"
+            },
+            bsc_bed_2nd_zoology: {
+                title: "🦋 B.Sc B.Ed - 2nd Year Zoology",
+                content: "कशेरुकी जंतु (Vertebrates): मत्स्य (Fishes) - उपास्थि मछली और अस्थि मछली। उभयचर (Amphibians) - मेंढक की आंतरिक संरचना। सरीसृप (Reptiles) - छिपकली, सांप, कछुआ। पक्षी (Birds) - उड़ने के अनुकूलन, प्रवास। स्तनधारी (Mammals) - विभिन्न प्रकार और विशेषताएं। तुलनात्मक शरीर रचना।"
+            },
+            bsc_bed_2nd_chemistry: {
+                title: "⚗️ B.Sc B.Ed - 2nd Year Chemistry",
+                content: "कार्बनिक रसायन (Organic Chemistry): कार्बन के यौगिक और संकरण। हाइड्रोकार्बन - एल्केन, एल्कीन, एल्काइन। एरोमैटिक यौगिक - बेंजीन की संरचना और अभिक्रियाएं। कार्यात्मक समूह - अल्कोहल, एल्डिहाइड, कीटोन। कार्बोक्जिलिक अम्ल और उनके डेरिवेटिव। रिएक्शन मैकेनिज्म - न्यूक्लिओफिलिक और इलेक्ट्रोफिलिक।"
+            },
+            bsc_bed_3rd_botany: {
+                title: "🌱 B.Sc B.Ed - 3rd Year Botany",
+                content: "पादप प्रजनन (Plant Reproduction): अलैंगिक प्रजनन के प्रकार। लैंगिक प्रजनन - गैमेटोजेनेसिस। परागण और निषेचन की प्रक्रिया। भ्रूण विकास और बीज निर्माण। पादप आनुवंशिकता - मेंडल के नियम। जैव प्रौद्योगिकी के अनुप्रयोग। पारिस्थितिकी तंत्र में पादपों की भूमिका।"
+            },
+            bsc_bed_3rd_zoology: {
+                title: "🦋 B.Sc B.Ed - 3rd Year Zoology",
+                content: "प्राणी शरीर क्रिया विज्ञान: पाचन तंत्र और एंजाइम। श्वसन तंत्र - गैसीय आदान-प्रदान। परिसंचरण तंत्र - हृदय और रक्त। उत्सर्जन तंत्र - गुर्दे की संरचना। तंत्रिका तंत्र - न्यूरॉन और सिनैप्स। अंतःस्रावी तंत्र - हार्मोन और नियंत्रण। प्रजनन तंत्र - गैमेट निर्माण।"
+            },
+            bsc_bed_3rd_chemistry: {
+                title: "⚗️ B.Sc B.Ed - 3rd Year Chemistry",
+                content: "भौतिक रसायन (Physical Chemistry): रासायनिक गतिकी और साम्यावस्था। ऊष्मागतिकी के नियम। विलयन के गुणधर्म - वाष्प दाब में कमी। इलेक्ट्रोकेमिस्ट्री - बैटरी और इलेक्ट्रोलिसिस। सतही रसायन - अधिशोषण और उत्प्रेरण। कोलाइडल विलयन और उनके गुण। परमाणु संरचना और स्पेक्ट्रोस्कोपी।"
+            },
+            bsc_bed_4th_botany: {
+                title: "🌱 B.Sc B.Ed - 4th Year Botany",
+                content: "उन्नत वनस्पति विज्ञान: पादप विकास (Plant Evolution) - फॉसिल और फाइलोजेनी। पारिस्थितिकी - बायोम और जैवमंडल। संरक्षण जीवविज्ञान - लुप्तप्राय प्रजातियां। कृषि वनस्पति विज्ञान - फसल सुधार। पादप प्रजनन तकनीक - टिश्यू कल्चर। जैविक नियंत्रण और IPM। जलवायु परिवर्तन का प्रभाव।"
+            },
+            bsc_bed_4th_zoology: {
+                title: "🦋 B.Sc B.Ed - 4th Year Zoology",
+                content: "प्राणी विकास और आनुवंशिकता: डार्विन का विकास सिद्धांत। आनुवंशिकता के नियम - जीन और गुणसूत्र। DNA और RNA की संरचना। प्रोटीन संश्लेषण की प्रक्रिया। उत्परिवर्तन और प्राकृतिक चयन। जनसंख्या आनुवंशिकता। पारिस्थितिकी तंत्र में जंतुओं की भूमिका। संरक्षण रणनीति।"
+            },
+            bsc_bed_4th_chemistry: {
+                title: "⚗️ B.Sc B.Ed - 4th Year Chemistry",
+                content: "अनुप्रयुक्त रसायन: औद्योगिक रसायन - सल्फ्यूरिक अम्ल, अमोनिया का उत्पादन। पेट्रोकेमिकल - कच्चे तेल से रसायन। बहुलक रसायन - प्लास्टिक और रबर। खाद्य रसायन - संरक्षक और स्वाद। औषधि रसायन - एंटीबायोटिक्स। पर्यावरणीय रसायन - प्रदूषण और नियंत्रण। हरित रसायन।"
+            }
+        };
+
+        // Toggle note display
+        function toggleNote(noteKey) {
+            const noteDisplay = document.getElementById('note-display');
+            const note = notesData[noteKey];
+            
+            if (note) {
+                showNote(noteKey);
+            }
+        }
+
+        function showNote(noteKey) {
+            const noteDisplay = document.getElementById('note-display');
+            const note = notesData[noteKey];
+            
+            if (note) {
+                noteDisplay.innerHTML = `
+                    <div class="note-content">
+                        <h3>${note.title}</h3>
+                        <p>${note.content}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // B.Sc B.Ed menu functionality
+        function toggleBscBed() {
+            const submenu = document.getElementById('bsc-bed-submenu');
+            const icon = document.getElementById('bsc-bed-icon');
+            
+            if (submenu.classList.contains('show')) {
+                submenu.classList.remove('show');
+                icon.classList.remove('expanded');
+            } else {
+                submenu.classList.add('show');
+                icon.classList.add('expanded');
+            }
+        }
+
+        function toggleYear(year) {
+            const yearSubmenu = document.getElementById(`year-${year}`);
+            if (yearSubmenu.style.display === 'none' || yearSubmenu.style.display === '') {
+                yearSubmenu.style.display = 'block';
+            } else {
+                yearSubmenu.style.display = 'none';
+            }
+        }
+
+        // Quiz functionality
+        function checkQuiz() {
+            const answers = { q1: 'b', q2: 'c', q3: 'b' };
+            let score = 0;
+            let total = Object.keys(answers).length;
+            
+            Object.keys(answers).forEach(question => {
+                const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (selected && selected.value === answers[question]) {
+                    score++;
+                }
+            });
+            
+            const scoreElement = document.getElementById('score');
+            const percentage = Math.round((score / total) * 100);
+            scoreElement.innerHTML = `
+                <strong>आपका Score: ${score}/${total} (${percentage}%)</strong>
+                <br>
+                ${percentage >= 70 ? '🎉 बहुत बढ़िया!' : percentage >= 50 ? '👍 अच्छा प्रयास!' : '📚 और अभ्यास की जरूरत है।'}
+            `;
+            scoreElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
